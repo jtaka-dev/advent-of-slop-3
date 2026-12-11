@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildGlobe, GLOBE_CENTER, GLOBE_R, GROUND_Y, GROUND_R } from './globe';
 import { buildTokyo } from './tokyo';
+import { Fuji } from './fuji';
 import { buildTrack, Shinkansen } from './train';
 import { PetalField } from './petals';
 
@@ -79,6 +80,10 @@ world.add(buildGlobe());
 const tokyo = buildTokyo();
 tokyo.position.y = GROUND_Y;
 world.add(tokyo);
+
+const fuji = new Fuji();
+fuji.group.position.set(-0.42, GROUND_Y, -0.18);
+world.add(fuji.group);
 
 const track = buildTrack();
 track.position.y = GROUND_Y;
@@ -168,6 +173,7 @@ renderer.setAnimationLoop(() => {
 
   petals.update(dt, elapsed);
   shinkansen.update(dt);
+  fuji.update(dt, elapsed);
   controls.update();
 
   if (wobble > 0) {

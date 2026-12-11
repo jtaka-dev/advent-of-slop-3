@@ -91,11 +91,12 @@ function windowTexture(): THREE.CanvasTexture {
 
 // Places to keep clear when scattering buildings: tower, Skytree, torii, sakura trees.
 const CLEAR_SPOTS: [number, number, number][] = [
+  [-0.42, -0.18, 0.48],
   [0.32, -0.12, 0.42],
-  [-0.5, 0.3, 0.24],
+  [0.55, 0.35, 0.24],
   [0.08, 0.62, 0.2],
   [0.72, 0.42, 0.16],
-  [-0.78, -0.25, 0.16],
+  [-0.82, 0.05, 0.16],
   [0.1, 0.8, 0.16],
   [-0.25, -0.75, 0.16],
   [0.68, -0.4, 0.16],
@@ -186,18 +187,19 @@ export function buildTokyo(): THREE.Group {
   const city = new THREE.Group();
 
   const tower = tokyoTower();
+  tower.scale.setScalar(0.8);
   tower.position.set(0.32, 0, -0.12);
   city.add(tower);
 
   const tree = skytree();
-  tree.position.set(-0.5, 0, 0.3);
+  tree.position.set(0.55, 0, 0.35);
   city.add(tree);
 
   city.add(buildings());
 
   const spots: [number, number, number][] = [
     [0.72, 0.42, 1],
-    [-0.78, -0.25, 1.1],
+    [-0.82, 0.05, 1.1],
     [0.1, 0.8, 0.9],
     [-0.25, -0.75, 1],
     [0.68, -0.4, 0.85],
