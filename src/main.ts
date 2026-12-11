@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildGlobe, GLOBE_CENTER, GLOBE_R, GROUND_Y, GROUND_R } from './globe';
 import { buildTokyo } from './tokyo';
+import { Godzilla } from './godzilla';
+import { playRoarNow } from './roar';
 import { Fuji } from './fuji';
 import { buildTrack, Shinkansen } from './train';
 import { PetalField } from './petals';
@@ -85,6 +87,8 @@ const fuji = new Fuji();
 fuji.group.position.set(-0.42, GROUND_Y, -0.18);
 world.add(fuji.group);
 
+const godzilla = new Godzilla();
+world.add(godzilla.group);
 const track = buildTrack();
 track.position.y = GROUND_Y;
 world.add(track);
@@ -106,8 +110,10 @@ scene.add(new THREE.HemisphereLight(0x7f8fc9, 0x2a1e2e, 0.6));
 const key = new THREE.DirectionalLight(0xcfdcff, 2.0);
 key.position.set(4, 6, 3);
 scene.add(key);
-const glow = new THREE.PointLight(0xffa8c4, 2.6, 5, 2);
-glow.position.set(0, 1.3, 0.5);
+// Decay 1 so the pink fill stays gentle near the ground instead of blowing
+// out anything standing close to it.
+const glow = new THREE.PointLight(0xffa8c4, 1.2, 6, 1);
+glow.position.set(0, 2.4, 0.4);
 scene.add(glow);
 
 // Stars behind the globe.
@@ -144,6 +150,7 @@ scene.add(moon);
 let wobble = 0;
 function shakeGlobe(): void {
   petals.shake();
+  if (godzilla.shake()) playRoarNow();
   wobble = 1;
 }
 
@@ -174,6 +181,7 @@ renderer.setAnimationLoop(() => {
   petals.update(dt, elapsed);
   shinkansen.update(dt);
   fuji.update(dt, elapsed);
+  godzilla.update(dt, elapsed);
   controls.update();
 
   if (wobble > 0) {

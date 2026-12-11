@@ -91,6 +91,8 @@ function windowTexture(): THREE.CanvasTexture {
 
 // Places to keep clear when scattering buildings: tower, Skytree, torii, sakura trees.
 const CLEAR_SPOTS: [number, number, number][] = [
+  [0.28, 0.28, 0.45],
+  [0, 0, 0.45],
   [-0.42, -0.18, 0.48],
   [0.32, -0.12, 0.42],
   [0.55, 0.35, 0.24],
