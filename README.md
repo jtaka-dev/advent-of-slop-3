@@ -1,32 +1,21 @@
-# My Advent of AI Slop entry
+# Tokyo Snow Globe
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A snow globe with a miniature Tokyo sealed inside, and cherry blossom petals instead of snow. Drag to spin it;
+press **Shake the globe** (or double-click the scene) to blow the petals into a vortex.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Everything is built in code with [three.js](https://threejs.org/): the glass dome, the wooden base, Tokyo Tower,
+the Skytree, the lit-up buildings (window lights are a canvas texture), sakura trees, a torii gate, stars and a
+moon. The petals are one instanced mesh with per-petal gravity, drag, flutter, swirl and settling physics.
 
-## Publishing
+## Sources
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+None. No external models, images, sounds or data: every mesh and texture is generated at runtime, so the page
+works fully offline. The only dependency is the three.js library.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## How it was made
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- Model: `lm-studio/qwen4-35b-a3b`
+- Agent: omp (coding assistant in the terminal)
+- Tokens: not tracked for this session.
 
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Built on 2026-12-11.
